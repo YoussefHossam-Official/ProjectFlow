@@ -1,0 +1,35 @@
+openapi: 3.0.0
+info:
+  title: ProjectFlow API
+  version: 1.0.0
+paths:
+  /api/auth/register:
+    post:
+      summary: Register a new user
+      responses:
+        '201':
+          description: User created
+  /api/auth/login:
+    post:
+      summary: Login user
+      responses:
+        '200':
+          description: User logged in
+  /api/workflows:
+    post:
+      summary: Create workflow (Manager only)
+      responses:
+        '201':
+          description: Workflow created
+  /api/workflows/{id}/approve:
+    put:
+      summary: Approve workflow (Admin only)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Workflow approved
